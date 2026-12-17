@@ -43,8 +43,13 @@
         <header class="title-block">
           <h1>Agentic Robotics</h1>
           <p class="subtitle">A new approach to controlling robots</p>
+          <p class="authors">Shuangyu Xie, Kaiyuan Chen, Uksang Yoo, Xinyue Zhu, Ken Goldberg</p>
           <p class="affil">UC Berkeley AUTOLab · <a href="https://autolab.berkeley.edu/" target="_blank" rel="noopener">autolab.berkeley.edu</a>, NVIDIA</p>
         </header>
+
+        <section class="pipeline-status" aria-label="News, 17 December 2026">
+          <p><b>NEW (17 Dec 2026)</b> All our code is now released open for developers: <a href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit" target="_blank" rel="noopener">BART: Berkeley Agentic Robotics Toolkit</a></p>
+        </section>
 
         <section class="pipeline-status" aria-label="Pipeline status, November 2026">
           <p>As of November 2026, the AUTOLab (UC Berkeley) pipeline for Agentic Robotics for Variational Automation tasks takes as input a short video of a robot or human performing a task.</p>
@@ -161,7 +166,42 @@
                 <div class="pbtns"><a class="pbtn" href="https://graph-robots.github.io/gap/" target="_blank" rel="noopener">Project Page</a><a class="pbtn" href="https://arxiv.org/abs/2607.05369" target="_blank" rel="noopener">arXiv</a><a class="pbtn" href="https://github.com/graph-robots/graph-as-policy" target="_blank" rel="noopener">Code</a><a class="pbtn" href="https://graph-robots.github.io/graph-as-policy/" target="_blank" rel="noopener">Docs</a><a class="pbtn" href="https://github.com/graph-robots/open-robot-skills" target="_blank" rel="noopener">Skills Library</a></div>
               </div>
             </article>
-          <h3>4.3 Case Studies</h3>
+            <article class="pcard">
+              <a class="pmedia" href="https://graph-robots.github.io/agentic-self-learning/" target="_blank" rel="noopener" aria-label="A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics project page"><img src="assets/projects/study.jpg" alt="Overview of the study: model choice, skill prior, task feedback structure and curriculum are varied in a self-learning loop on VABAR and MimicGen tasks" loading="lazy" /></a>
+              <div class="pbody">
+                <div class="ptags"><span class="pchip pchip-new">New</span><span class="pchip">Preprint · Nov 2026</span><span class="pchip">arXiv:2611.09030</span></div>
+                <h4><a href="https://graph-robots.github.io/agentic-self-learning/" target="_blank" rel="noopener">A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics</a></h4>
+                <p class="pauthors">Kaiyuan Chen<sup>3,*</sup>, Xinyue Zhu<sup>3,*</sup>, Shuangyu Xie<sup>3</sup>, Uksang Yoo<sup>3</sup>, Thi Thu Phuong Luong<sup>1</sup>, Marcus Gualtieri<sup>1</sup>, Christian Juette<sup>1</sup>, Liu Ren<sup>1</sup>, Spencer Huang<sup>2</sup>, Ken Goldberg<sup>3</sup></p>
+                <p class="paffils"><sup>1</sup>Bosch · <sup>2</sup>NVIDIA · <sup>3</sup>UC Berkeley · <sup>*</sup>Equal contribution</p>
+                <p class="pover">A controlled simulation study of the self-learning loop over nine manipulation tasks, 631 experiment configurations and 28K coding-agent rollouts. The bottleneck is often not access to information, but turning it into the right policy update.</p>
+                <div class="pbtns"><a class="pbtn" href="https://graph-robots.github.io/agentic-self-learning/" target="_blank" rel="noopener">Project Page</a><a class="pbtn" href="https://arxiv.org/abs/2611.09030" target="_blank" rel="noopener">arXiv</a><a class="pbtn" href="https://github.com/graph-robots/agentic-self-learning" target="_blank" rel="noopener">Code</a></div>
+              </div>
+            </article>
+          <h3>4.3 Agentic Data Curation for policy training</h3>
+            <article class="pcard">
+              <a class="pmedia" href="https://yolandaxzhu.com/agentic-data-curation/" target="_blank" rel="noopener" aria-label="Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates project page"><video src="assets/projects/adc.mp4" poster="assets/projects/adc.jpg" autoplay muted loop playsinline preload="metadata"></video></a>
+              <div class="pbody">
+                <div class="ptags"><span class="pchip pchip-new">New</span><span class="pchip">Preprint · Dec 2026</span><span class="pchip">arXiv:2612.06252</span></div>
+                <h4><a href="https://yolandaxzhu.com/agentic-data-curation/" target="_blank" rel="noopener">Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</a></h4>
+                <p class="pauthors">Xinyue Zhu<sup>2</sup>, Shuangyu Xie<sup>2</sup>, Kaiyuan Chen<sup>2</sup>, Uksang Yoo<sup>2</sup>, Yuke Zhu<sup>1</sup>, Linxi Fan<sup>1</sup>, Spencer Huang<sup>1</sup>, Ken Goldberg<sup>2</sup></p>
+                <p class="paffils"><sup>1</sup>NVIDIA · <sup>2</sup>UC Berkeley</p>
+                <p class="pover">Coding agents write privileged code that generates demonstrations, train policies on them, analyze the failures and refine the code, the data and the training recipe: 98.0% average policy success on eleven single tasks.</p>
+                <div class="pbtns"><a class="pbtn" href="https://yolandaxzhu.com/agentic-data-curation/" target="_blank" rel="noopener">Project Page</a><a class="pbtn" href="https://arxiv.org/abs/2612.06252" target="_blank" rel="noopener">arXiv</a><a class="pbtn" href="https://github.com/YolandaXZhu/agentic-data-curation" target="_blank" rel="noopener">Code</a></div>
+              </div>
+            </article>
+          <h3>4.4 Agentic gripper design</h3>
+            <article class="pcard">
+              <a class="pmedia" href="https://agentic-design.github.io/" target="_blank" rel="noopener" aria-label="AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing project page"><video src="assets/projects/agccd.mp4" poster="assets/projects/agccd.jpg" autoplay muted loop playsinline preload="metadata"></video></a>
+              <div class="pbody">
+                <div class="ptags"><span class="pchip pchip-new">New</span><span class="pchip">Preprint · 2026</span></div>
+                <h4><a href="https://agentic-design.github.io/" target="_blank" rel="noopener">AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing</a></h4>
+                <p class="pauthors">Uksang Yoo, Anton Kourakin, Alvin Zhu, Kaiyuan Chen, Shuangyu Xie, Cael Magner, Ken Goldberg</p>
+                <p class="paffils">UC Berkeley</p>
+                <p class="pover">Agents design a gripper mechanism together with the control code that operates it, trace failures in simulation to their causes and revise both. In preliminary simulation experiments, it completes all six manipulation tasks.</p>
+                <div class="pbtns"><a class="pbtn" href="https://agentic-design.github.io/" target="_blank" rel="noopener">Project Page</a><a class="pbtn" href="https://agentic-design.github.io/assets/paper/agccd.pdf" target="_blank" rel="noopener">PDF</a></div>
+              </div>
+            </article>
+          <h3>4.5 Case Studies</h3>
             <article class="pcard">
               <a class="pmedia" href="https://berkeleyautomation.github.io/flipanything" target="_blank" rel="noopener" aria-label="Flip Anything project page"><video src="assets/projects/flip.mp4" poster="assets/projects/flip.jpg" autoplay muted loop playsinline preload="metadata"></video></a>
               <div class="pbody">
@@ -201,12 +241,16 @@
             <li id="ref5"><a href="https://bit.ly/Robot-Data-Gap" target="_blank" rel="noopener">The 100,000 year robot data gap</a>. <i>Science Robotics</i>, editorial, August 2025.</li>
             <li id="ref6">S. Xie, K. Chen, K. Goldberg (UC Berkeley). <a href="https://berkeleyautomation.github.io/flipanything" target="_blank" rel="noopener">Flip Anything</a>. <i>Conference on Robot Learning (CoRL)</i>, Late-Breaking Result, 2026.</li>
             <li id="ref7">S. Xie<sup>3,*</sup>, K. Chen<sup>3,*</sup>, U. Yoo<sup>3,*</sup>, X. Zhu<sup>3</sup>, M. Shen<sup>3</sup>, J. Drake<sup>3</sup>, E. Solowjow<sup>1</sup>, L. Gulich<sup>2</sup>, A. Millane<sup>2</sup>, R. Cathomen<sup>2</sup>, T. Stuyck<sup>2</sup>, S. Subramanian<sup>2</sup>, Y. Pan<sup>2</sup>, B. McGowan<sup>2</sup>, M. Benedict<sup>2</sup>, L. Fan<sup>2</sup>, Y. Zhu<sup>2</sup>, S. Huang<sup>2</sup>, K. Goldberg<sup>3</sup>. <a href="https://berkeleyautomation.github.io/vabar-website/" target="_blank" rel="noopener">VABAR: A Variational Automation Benchmark for Agentic Robotics</a>. 2026. <span class="ref-affils"><sup>1</sup>Siemens, <sup>2</sup>NVIDIA, <sup>3</sup>UC Berkeley; <sup>*</sup>equal contribution.</span></li>
+            <li id="ref8">X. Zhu<sup>2</sup>, S. Xie<sup>2</sup>, K. Chen<sup>2</sup>, U. Yoo<sup>2</sup>, Y. Zhu<sup>1</sup>, L. Fan<sup>1</sup>, S. Huang<sup>1</sup>, K. Goldberg<sup>2</sup>. <a href="https://arxiv.org/abs/2612.06252" target="_blank" rel="noopener">Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</a>. arXiv:2612.06252, December 2026. <span class="ref-affils"><sup>1</sup>NVIDIA, <sup>2</sup>UC Berkeley.</span></li>
+            <li id="ref9">K. Chen<sup>3,*</sup>, X. Zhu<sup>3,*</sup>, S. Xie<sup>3</sup>, U. Yoo<sup>3</sup>, T. T. P. Luong<sup>1</sup>, M. Gualtieri<sup>1</sup>, C. Juette<sup>1</sup>, L. Ren<sup>1</sup>, S. Huang<sup>2</sup>, K. Goldberg<sup>3</sup>. <a href="https://arxiv.org/abs/2611.09030" target="_blank" rel="noopener">A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics</a>. arXiv:2611.09030, November 2026. <span class="ref-affils"><sup>1</sup>Bosch, <sup>2</sup>NVIDIA, <sup>3</sup>UC Berkeley; <sup>*</sup>equal contribution.</span></li>
+            <li id="ref10">U. Yoo, A. Kourakin, A. Zhu, K. Chen, S. Xie, C. Magner, K. Goldberg (UC Berkeley). <a href="https://agentic-design.github.io/" target="_blank" rel="noopener">AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing</a>. Preprint, 2026.</li>
           </ol>
         </section>
 
         <section id="press" class="refs">
           <h2>In the news</h2>
           <ul>
+            <li>Cade Metz, Erin Griffith and Mike Kai Chen. <a href="https://www.nytimes.com/2026/12/17/science/intelligent-robots-ai.html" target="_blank" rel="noopener">Arm Race: Inside the Labs Trying to Build Intelligent Robots</a>. <i>The New York Times</i>, 17 December 2026.</li>
             <li>Evan Ackerman. <a href="https://spectrum.ieee.org/agentic-robotics" target="_blank" rel="noopener">Can Agentic Robotics Solve Robotics’ Data-Scaling Problem?</a> <i>IEEE Spectrum</i>, 9 November 2026.</li>
             <li>Jason Pohl. <a href="https://news.berkeley.edu/2026/11/09/recent-advances-in-ai-are-creating-a-paradigm-shift-for-robotics/" target="_blank" rel="noopener">Recent advances in AI are creating a ‘paradigm shift’ for robotics</a>. <i>UC Berkeley News</i>, 9 November 2026.</li>
           </ul>
