@@ -63,6 +63,9 @@ i, em { font-style: italic; }
 .title-block { padding: 36px 0 18px; border-bottom: 1px solid var(--rule); }
 .title-block h1 { font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -.015em; margin: 0 0 8px; }
 .subtitle { font-size: 19px; color: var(--ink-2); margin: 0; }
+.authors { font-family: var(--sans); font-size: 15px; color: var(--ink); margin: 12px 0 0; }
+.announce { font-family: var(--sans); font-size: 15px; color: var(--ink); margin: 14px 0 0; }
+.announce b { font-weight: 600; color: var(--gold-ink); }
 .byline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 14px 0 16px; border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 13px; }
 .byline dt { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
 .byline dd { margin: 2px 0 0; color: var(--ink); }
