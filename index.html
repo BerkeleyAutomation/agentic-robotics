@@ -11,8 +11,21 @@
     gtag('config', 'G-KRTQ4HWJQV');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Agentic Robotics</title>
-  <meta name="description" content="Agentic Robotics is a new approach to controlling robots: multi-agent LLM systems write, test, diagnose and iteratively improve structured robot programs, largely offline." />
+  <title>Agentic Robotics — A New Approach to Controlling Robots</title>
+  <meta name="description" content="Explore Agentic Robotics at UC Berkeley AUTOLab: multi-agent AI systems, robot code generation, real-to-sim, self-improvement, demos, benchmarks, and open-source tools." />
+  <link rel="canonical" href="https://berkeleyautomation.github.io/agentic-robotics/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agentic Robotics — A New Approach to Controlling Robots" />
+  <meta property="og:description" content="Explore Agentic Robotics at UC Berkeley AUTOLab: multi-agent AI systems, robot code generation, real-to-sim, self-improvement, demos, benchmarks, and open-source tools." />
+  <meta property="og:url" content="https://berkeleyautomation.github.io/agentic-robotics/" />
+  <meta property="og:site_name" content="UC Berkeley AUTOLab" />
+  <meta property="og:image" content="https://berkeleyautomation.github.io/agentic-robotics/assets/hero.jpg" />
+  <meta property="og:image:alt" content="Four simulated AUTOLab robots performing manipulation tasks" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agentic Robotics — A New Approach to Controlling Robots" />
+  <meta name="twitter:description" content="Explore Agentic Robotics at UC Berkeley AUTOLab: multi-agent AI systems, robot code generation, real-to-sim, self-improvement, demos, benchmarks, and open-source tools." />
+  <meta name="twitter:image" content="https://berkeleyautomation.github.io/agentic-robotics/assets/hero.jpg" />
+  <meta name="twitter:image:alt" content="Four simulated AUTOLab robots performing manipulation tasks" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
@@ -280,5 +293,92 @@
     <img src="assets/autolab-logo.png" alt="AUTOLAB" width="66" height="20" />
     <span>UC Berkeley AUTOLab, <a href="https://autolab.berkeley.edu/" target="_blank" rel="noopener">autolab.berkeley.edu</a>, NVIDIA. System diagram by S. Xie, revised by K. Goldberg, November 2026.</span>
   </footer>
+  <!-- Research-resource engagement analytics. No form values or visitor identifiers. -->
+  <script>
+    (() => {
+      'use strict';
+      const track = (event, params) => {
+        if (typeof window.gtag === 'function') window.gtag('event', event, params);
+      };
+
+      // Each section is counted once per page load as it enters the reading area.
+      if ('IntersectionObserver' in window) {
+        const seenSections = new Set();
+        const sectionObserver = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting || seenSections.has(entry.target)) continue;
+            seenSections.add(entry.target);
+            sectionObserver.unobserve(entry.target);
+            track('section_view', {
+              section_id: entry.target.id,
+              section_name: (entry.target.querySelector('h2')?.textContent || entry.target.id).trim().slice(0, 100)
+            });
+          }
+        }, { rootMargin: '-15% 0px -25% 0px', threshold: 0 });
+        document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
+
+        // Videos autoplay, so count visible demos, not misleading autoplay play events.
+        const demoObserver = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.intersectionRatio < 0.5 || document.visibilityState !== 'visible') continue;
+            demoObserver.unobserve(entry.target);
+            const source = entry.target.getAttribute('src') || '';
+            track('demo_view', { demo_name: source.split('/').pop().replace(/\.mp4$/i, '').slice(0, 100) });
+          }
+        }, { threshold: 0.5 });
+        document.querySelectorAll('main video').forEach(video => demoObserver.observe(video));
+      }
+
+      // Scroll progress measures the furthest position reached, not reading completion.
+      const milestones = [25, 50, 75, 100];
+      const reached = new Set();
+      let scheduled = false;
+      const recordScroll = () => {
+        scheduled = false;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        if (height <= 0 || window.scrollY <= 0 || document.visibilityState !== 'visible') return;
+        const percent = Math.min(100, 100 * window.scrollY / height);
+        for (const milestone of milestones) {
+          if (percent + (milestone === 100 ? 0.5 : 0) >= milestone && !reached.has(milestone)) {
+            reached.add(milestone);
+            track('scroll_depth', { scroll_percent: milestone });
+          }
+        }
+      };
+      window.addEventListener('scroll', () => {
+        if (!scheduled) {
+          scheduled = true;
+          window.requestAnimationFrame(recordScroll);
+        }
+      }, { passive: true });
+
+      // Classify research links without sending query strings or fragments.
+      const recordLink = (event) => {
+        if (event.type === 'auxclick' && event.button !== 1) return;
+        const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+        if (!anchor) return;
+        let destination;
+        try { destination = new URL(anchor.href, location.href); } catch { return; }
+        if (!['https:', 'http:'].includes(destination.protocol)) return;
+        if (destination.origin === location.origin && destination.pathname === location.pathname) return;
+        const host = destination.hostname.toLowerCase();
+        const label = anchor.textContent.trim().replace(/\s+/g, ' ').slice(0, 100);
+        const params = {
+          resource_url: (destination.origin + destination.pathname).slice(0, 100),
+          resource_name: label || destination.pathname.split('/').filter(Boolean).pop()?.slice(0, 100) || host,
+          section_id: anchor.closest('section[id]')?.id || 'other'
+        };
+        if (host === 'github.com' || host === 'www.github.com') {
+          track('github_click', params);
+        } else if (host === 'arxiv.org' || host === 'doi.org' || /\.pdf$/i.test(destination.pathname) || /^(paper|arxiv|pdf)$/i.test(label)) {
+          track('paper_click', params);
+        } else {
+          track('resource_click', params);
+        }
+      };
+      document.addEventListener('click', recordLink, { capture: true });
+      document.addEventListener('auxclick', recordLink, { capture: true });
+    })();
+  </script>
 </body>
 </html>
