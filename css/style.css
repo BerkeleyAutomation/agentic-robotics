@@ -43,8 +43,13 @@ i, em { font-style: italic; }
 
 /* banner (Figure 1) */
 .banner { margin: 0; }
-.hero-media { position: relative; overflow: hidden; background: var(--surface); aspect-ratio: 1920 / 672; }
+.hero-media { position: relative; overflow: hidden; background: var(--surface); aspect-ratio: 2490 / 672; }
 .hero-media video, .hero-media > img:not(.hero-logo) { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the card-stacking table continues the bench to the right of hero.mp4 (1920 of 2490 px). It overlaps hero.mp4's
+   right edge, repeating its still pixels there; the clip-path lets the YuMi's moving arm show through from hero.mp4 */
+.hero-media > video:first-child { width: 77.108%; }
+.hero-media .hero-ext { position: absolute; top: 0; left: 74.538%; width: 25.462%;
+  clip-path: polygon(5.363% 0%, 100% 0%, 100% 100%, 8.833% 100%, 8.833% 77.386%, 1.262% 72.024%, 0.315% 72.024%, 0.315% 70.833%, 5.363% 70.833%); }
 .hero-media .hero-logo { position: absolute; display: block; object-fit: contain; max-width: none; top: 14px; left: 18px; z-index: 2; height: 34px; width: auto; background: rgba(255,255,255,.92); border-radius: 6px; padding: 5px 8px; box-sizing: content-box; }
 @media (max-width: 760px) { .hero-logo { height: 20px; top: 8px; left: 8px; padding: 3px 5px; } }
 .hero-note { position: absolute; top: 14px; right: 18px; z-index: 2; margin: 0; max-width: 46%; font-family: var(--sans); font-size: 13px; line-height: 1.35; color: #fff; background: rgba(17,19,22,.78); border-radius: 6px; padding: 6px 10px; }
